@@ -1,0 +1,19 @@
+{
+  "name": "image-blob-project",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"npm run dev -w @gallery/backend\" \"npm run dev -w @gallery/frontend\"",
+    "build": "npm run build -w @gallery/frontend",
+    "test": "npm test -w @gallery/backend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.5"
+  }
+}

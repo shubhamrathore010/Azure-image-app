@@ -1,0 +1,17 @@
+{
+  "name": "@gallery/backend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "node --test",
+    "storage:check": "node --env-file-if-exists=.env src/check-storage.js"
+  },
+  "dependencies": {
+    "@azure/storage-blob": "^12.34.0",
+    "@gallery/shared": "*",
+    "express": "^5"
+  }
+}

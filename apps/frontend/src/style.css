@@ -1,0 +1,63 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at top, #ece9ff, transparent 65%), #f8f8fc;
+  min-height: 100vh;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #211d3b;
+}
+main { width: min(560px, 92%); margin: auto; padding: 9vh 0; text-align: center; }
+h1 { font-size: clamp(32px, 6vw, 42px); letter-spacing: -.05em; margin: 0; }
+p { margin: 4px 0 28px; color: #635f78; }
+section {
+  background: white;
+  padding: clamp(16px, 4vw, 28px);
+  border: 1px solid #e8e6f3;
+  border-radius: 24px;
+  box-shadow: 0 14px 48px #35286a0d;
+}
+.drop {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 34px 8px;
+  border: 2px dashed #b4a9ee;
+  border-radius: 16px;
+  background: #f9f8ff;
+  cursor: pointer;
+}
+.drop > * { pointer-events: none; }
+.drop:hover, .active { background: #efedff; border-color: #6553ce; }
+.drop:focus-within { outline: 3px solid #5943db; }
+input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+span, a { color: #5740cd; }
+a { display: inline-block; margin-top: 24px; font-weight: 600; text-decoration: none; }
+a:hover, span { text-decoration: underline; text-underline-offset: 3px; }
+small { color: #69657e; }
+button { font: inherit; cursor: pointer; border: none; }
+button:disabled { cursor: default; }
+.primary {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #5943db;
+  color: white;
+  font-weight: 650;
+  margin-top: 22px;
+}
+.primary:disabled { background: #7165b5; }
+.primary:enabled:hover { background: #4934be; }
+.row { display: flex; align-items: center; gap: 14px; text-align: left; margin-top: 18px; }
+img { width: 54px; height: 54px; border-radius: 9px; object-fit: cover; }
+.details { flex: 1; min-width: 0; }
+b { display: block; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+progress { display: block; width: 100%; accent-color: #5943db; }
+.row button { background: transparent; color: #655e77; padding: 8px; font-size: 24px; }
+[role]:not(:empty) { margin-top: 16px; font-size: 14px; overflow-wrap: anywhere; }
+[role=alert], [data-state=Failed] { color: #ad243e; }
+[data-state=Uploaded] { color: #087254; }
