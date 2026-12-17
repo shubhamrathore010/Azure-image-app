@@ -1,6 +1,13 @@
 import express from 'express';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { healthPath } from '@gallery/shared';
 import { connectStorage, imageId, validateUpload } from './storage.js';
+
+const frontendDirectory = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../../frontend/dist'
+);
 
 export function createApp(connect = connectStorage) {
   const app = express();
@@ -48,6 +55,12 @@ export function createApp(connect = connectStorage) {
       return res.status(404).json({ error: 'Image not found' });
     }
     res.status(204).end();
+  });
+
+  app.use(express.static(frontendDirectory));
+  app.get('/{*splat}', (req, res, next) => {
+    if (req.path.startsWith('/api/')) return next();
+    res.sendFile(path.join(frontendDirectory, 'index.html'));
   });
 
   app.use((req, res) => res.status(404).json({ error: 'Route not found' }));
