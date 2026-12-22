@@ -16,6 +16,7 @@
     "start": "node apps/backend/src/server.js"
   },
   "devDependencies": {
+    "azure-functions-core-tools": "^4.17.0",
     "concurrently": "^9.2.5"
   }
 }
